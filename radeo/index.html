@@ -174,13 +174,13 @@ h1{font-size:clamp(46px,7.2vw,100px);line-height:.94;letter-spacing:-.055em;font
 .dev figcaption{margin-top:16px;font-size:15px;color:#3c3b37}
 .dev figcaption b{display:block;color:#000;font-size:18px;font-weight:600;margin-bottom:2px}
 .pad .frame{aspect-ratio:4/3;border-radius:28px;padding:14px;background:#000;box-shadow:0 0 0 5px #c9c8c2,0 0 0 6px #8f8e88,0 30px 60px rgba(0,0,0,.25)}
-.watch .frame{aspect-ratio:416/496;width:72%;margin:0 auto;border-radius:34%/30%;padding:9%;background:#000;box-shadow:0 0 0 5px #c9c8c2,0 0 0 6px #8f8e88,0 24px 40px rgba(0,0,0,.25)}
+.watch .wbody{position:relative;width:64%;margin:0 auto;padding:22% 0}.watch .wbody::before,.watch .wbody::after{content:'';position:absolute;left:17%;right:17%;height:30%;background:linear-gradient(90deg,#3a3936,#4a4945 50%,#3a3936);z-index:0}.watch .wbody::before{top:0;border-radius:10px 10px 0 0}.watch .wbody::after{bottom:0;border-radius:0 0 10px 10px}.watch .frame{position:relative;z-index:1;aspect-ratio:40/48;border-radius:24%/20%;padding:7%;background:#050505;box-shadow:0 0 0 4px #d6d5cf,0 0 0 5px #9a9993,0 24px 40px rgba(0,0,0,.28)}.watch .frame::before{content:'';position:absolute;right:-9%;top:22%;width:6%;height:15%;border-radius:3px;background:linear-gradient(90deg,#a9a8a2,#e4e3dd 60%,#8f8e88);box-shadow:0 0 0 1px #8f8e88}.watch .frame::after{content:'';position:absolute;right:-6%;top:47%;width:3%;height:20%;border-radius:2px;background:linear-gradient(90deg,#b5b4ae,#dcdbd5)}
 .car .frame{aspect-ratio:16/10;border-radius:14px;padding:12px;background:#000;box-shadow:0 0 0 4px #2a2a2a,0 24px 40px rgba(0,0,0,.25)}
 .frame img,.frame .ph{width:100%;height:100%;object-fit:cover;border-radius:16px;background:#141414}
-.watch .frame img,.watch .frame .ph{border-radius:24%}
+.watch .frame img,.watch .frame .ph{border-radius:19%/16%;object-fit:cover}
 .car .list{width:100%;height:100%;overflow:hidden;border-radius:8px;background:#111;padding:4% 8%;display:grid;align-content:start;gap:0;color:#e8e7e2;font-size:clamp(11px,1.1vw,14px)}
 .car .list div{display:flex;justify-content:space-between;border-bottom:1px solid #2a2a2a;padding:.5em 0}.car .list div:last-child{border-bottom:0}
-.car .list em{font-style:normal;color:#8b8a84}
+.car .list em{font-style:normal;color:#8b8a84}@media (max-width:860px){.car .list{font-size:11px;padding:2% 8%}.car .list div{padding:.3em 0}}
 </style>
 <section class="devices" id="devices">
   <div class="in">
@@ -188,7 +188,7 @@ h1{font-size:clamp(46px,7.2vw,100px);line-height:.94;letter-spacing:-.055em;font
     <p class="lede">Your stations follow you through iCloud: iPhone, iPad, your wrist and the car.</p>
     <div class="shelf">
       <figure class="dev pad"><div class="frame"><img src="img/ipad-radio-landscape.png" alt="radeo radio on iPad in landscape" onerror="this.outerHTML='<div class=ph>iPad screenshot follows</div>'"></div><figcaption><b>iPad</b>The radio in landscape: big cover, chapters, the list beside it.</figcaption></figure>
-      <figure class="dev watch"><div class="frame"><img src="img/watch.png" alt="radeo on Apple Watch" onerror="this.outerHTML='<div class=ph>watch</div>'"></div><figcaption><b>Apple Watch</b>A remote for the radio.</figcaption></figure>
+      <figure class="dev watch"><div class="wbody"><div class="frame"><img src="img/watch.png" alt="radeo on Apple Watch" onerror="this.outerHTML='<div class=ph>watch</div>'"></div></div><figcaption><b>Apple Watch</b>A remote for the radio.</figcaption></figure>
       <figure class="dev car"><div class="frame"><div class="list" aria-hidden="true"><div>news<em>2 new</em></div><div>talk<em>on air</em></div><div>tech<em>1 new</em></div></div></div><figcaption><b>CarPlay</b>Station, episode, play.</figcaption></figure>
     </div>
   </div>
