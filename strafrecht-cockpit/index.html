@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strafrecht Cockpit – Strafsachen auf einen Blick</title>
+<meta name="description" content="Strafrahmen, Geldstrafe, Fristen, Promille und Gesamtstrafe – iPhone-App für Strafsachen">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://thomasnagel.org/strafrecht-cockpit/">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/strafrecht-cockpit-icon.png">
+<link rel="stylesheet" href="../assets/stil.css">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Strafrecht Cockpit">
+<meta property="og:title" content="Strafrecht Cockpit – Strafsachen auf einen Blick">
+<meta property="og:description" content="Strafrahmen, Geldstrafe, Fristen, Promille und Gesamtstrafe – iPhone-App für Strafsachen">
+<meta property="og:url" content="https://thomasnagel.org/strafrecht-cockpit/">
+<meta property="og:image" content="https://thomasnagel.org/strafrecht-cockpit/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Strafrecht Cockpit: App-Icon, Name und Leitsatz">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+.seite{max-width:920px}
+a:focus-visible{outline:2px solid var(--akzent);outline-offset:3px;border-radius:4px}
+.knopf{display:inline-block;padding:10px 18px;border-radius:22px;background:linear-gradient(#fff,#F1F3F5);box-shadow:0 1px 2px rgba(20,30,50,.18),0 4px 12px rgba(20,30,50,.10);color:var(--akzent-text);font-weight:600;text-decoration:none;white-space:nowrap}
+.klein2{font-size:13.5px;color:var(--leise);margin-top:10px}
+.geraet{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 22px rgba(20,30,50,.22))}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.marke{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:17px;white-space:nowrap}
+.marke img{width:32px;height:32px;border-radius:22.5%}
+nav{display:flex;align-items:center;gap:16px;font-size:15px}
+nav a{text-decoration:none;color:var(--text2)}
+nav a.knopf{color:var(--akzent-text);padding:6px 14px;font-size:14px}
+footer{border-top:1px solid rgba(20,30,50,.1);margin-top:30px}
+
+.liste2{list-style:none;padding:0;margin:14px 0 0}
+.liste2 li{display:grid;grid-template-columns:18px 1fr;gap:10px;padding:5px 0}
+.liste2 li:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--akzent);margin-top:9px;box-shadow:0 0 5px rgba(255,79,0,.5)}
+.einstieg{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center;padding-top:12px}
+.einstieg h1{font-size:38px;line-height:1.15}
+.fuer{font-size:18px;color:var(--text2);margin:8px 0 22px}
+.einstieg .geraet{max-width:270px;margin:0 auto}
+.module{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.mod{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;padding:16px 18px}
+.mod svg{margin-top:2px}
+.mod h3{margin:0;font-size:17px}
+.mod p{margin:2px 0 0;color:var(--text2);font-size:15px;line-height:1.45}
+.quelle dl{display:grid;grid-template-columns:150px 1fr;gap:8px 16px;margin:0}
+.quelle dt{font-weight:600}.quelle dd{margin:0;color:var(--text2)}
+.grenze{border-left:3px solid var(--akzent);padding-left:12px;margin:16px 0 0;color:var(--tinte)}
+.schluss{text-align:center;padding:30px 0 10px}
+@media (max-width:760px){
+ body{font-size:15.5px;line-height:1.5}
+ main{padding:8px 0 24px}
+ h2{margin:20px 0 6px;font-size:18px}
+ p{margin-bottom:10px}
+ .liste2{margin-top:6px}
+ .liste2 li{padding:2px 0}
+ .module{display:block;background:var(--glas);border:1px solid var(--glas-rand);border-radius:18px;padding:4px 14px}
+ .mod{background:none;border:0;box-shadow:none;border-radius:0;padding:7px 0;grid-template-columns:22px 1fr;gap:10px}
+ .mod+.mod{border-top:1px solid rgba(20,30,50,.08)}
+ .mod svg{width:22px;height:22px}
+ .mod h3{font-size:15px}.mod p{font-size:13.5px;line-height:1.4;margin:0}
+ .glas{padding:14px 16px}
+ .fuer{margin:4px 0 12px;font-size:15px}
+ .schluss{padding:14px 0 0}
+ .einstieg{grid-template-columns:1fr;gap:18px}
+ .einstieg h1{font-size:25px}
+ .einstieg .geraet{max-width:165px}
+ .klein2{margin-top:8px}
+ .quelle{font-size:14px}
+ .quelle dl{grid-template-columns:1fr;gap:1px}.quelle dd{margin-bottom:6px}
+ .grenze{margin-top:10px}
+ footer{margin-top:10px;padding:16px 0 20px}
+ nav .txt{display:none}
+}
+@media (max-width:370px){.marke{font-size:15px}.marke img{display:none}}
+</style>
+</head>
+<body>
+<div class="seite">
+<header>
+ <a class="marke" href="./"><img src="../assets/strafrecht-cockpit-icon.png" alt="" width="32" height="32">Strafrecht Cockpit</a>
+ <nav aria-label="Seiten"><a class="txt" href="presse/">Presse</a><a class="knopf" href="https://testflight.apple.com/join/PLATZHALTER">Im TestFlight testen</a></nav>
+</header>
+<main>
+
+<section class="einstieg">
+ <div>
+  <h1>Strafsachen auf einen Blick: Strafrahmen, Geldstrafe, Fristen, Promille und Gesamtstrafe in einer App.</h1>
+  <p class="fuer">Für Richterinnen und Richter, Staatsanwaltschaft, Anwältinnen und Anwälte.</p>
+  <a class="knopf" href="https://testflight.apple.com/join/PLATZHALTER">Im TestFlight testen</a>
+  <p class="klein2">iPhone ab iOS 18 · öffentliche Testphase</p>
+  <p class="klein2">Android-Fassung in Arbeit – wer testen möchte, schreibt an <a href="mailto:strafrecht-cockpit@thomasnagel.org?subject=Android-Test%20Strafrecht%20Cockpit">strafrecht-cockpit@thomasnagel.org</a>.</p>
+ </div>
+ <img class="geraet" src="presse/bilder/1-strafrahmen-gross.webp" alt="Strafrahmen beim besonders schweren Fall des Diebstahls: 3 Monate bis 10 Jahre, Zitat §§ 242 Abs. 1, 243 Abs. 1 S. 2 Nr. 1 StGB" width="540" height="1103">
+</section>
+
+<h2>Die Hauptverhandlung läuft</h2>
+<p>Sie brauchen in Sekunden den Strafrahmen nach Milderung, die Höhe des Tagessatzes, das Ende der Berufungsfrist oder die Blutalkoholkonzentration zur Tatzeit. Strafrecht Cockpit zeigt:</p>
+<ul class="liste2">
+ <li>Strafrahmen für die Strafvorschriften des StGB und von StVG, BtMG, KCanG, PflVG, AufenthG und WaffG, mit Milderung nach § 49 StGB, Verjährung und Antragserfordernis – direkt am Gesetzestext.</li>
+ <li>Die Tagessatzhöhe aus dem Nettoeinkommen mit offenem Rechenweg; Abzüge stellen Sie selbst ein.</li>
+ <li>Fristen nach §§ 42, 43 StPO mit den Feiertagen aller Länder, dazu Halbstrafe, Zwei-Drittel-Zeitpunkt und Strafende.</li>
+ <li>Die Rückrechnung der Blutalkoholkonzentration zur Tatzeit, für Schuldfähigkeit und Fahrsicherheit getrennt, und die nicht geringe Menge bei Betäubungsmitteln.</li>
+ <li>Gesamtstrafe mit Zäsur sowie Fahrverbot und Sperre.</li>
+</ul>
+
+<h2>Bereiche</h2>
+<div class="module"><div class="glas mod"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#14171C" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6v12M20 6v12"/><path d="M7 12h10" stroke="#FF4F00"/><path d="M10 9l-3 3 3 3M14 9l3 3-3 3" stroke="#FF4F00"/></svg><div><h3>Strafrahmen</h3><p>Alle Normen auf einer Walze, Absatz und Nummer am Gesetzestext antippen.</p></div></div><div class="glas mod"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#14171C" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 8.6a4.2 4.2 0 1 0 0 6.8M7.5 10.8h5M7.5 13.4h5" stroke="#FF4F00"/></svg><div><h3>Geldstrafe</h3><p>Tagessatz aus dem Nettoeinkommen, Ersatzfreiheitsstrafe und Führungszeugnis.</p></div></div><div class="glas mod"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#14171C" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/><path d="M8 15h8" stroke="#FF4F00"/></svg><div><h3>Fristen</h3><p>Rechtsbehelfe, Fristen des Gerichts und Strafzeit, als Zeitstrahl.</p></div></div><div class="glas mod"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#14171C" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/><path d="M9 15a3 3 0 0 0 3 3" stroke="#FF4F00"/></svg><div><h3>Rausch</h3><p>Rückrechnung der BAK und nicht geringe Menge.</p></div></div><div class="glas mod"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#14171C" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6" stroke="#FF4F00"/><circle cx="18" cy="12" r="1.6"/></svg><div><h3>Mehr</h3><p>Gesamtstrafe, Fahrverbot und Sperre.</p></div></div></div>
+
+<h2>Quellen und Datenstand</h2>
+<div class="glas quelle">
+ <dl>
+  <dt>Gesetze</dt><dd>Nach <a href="https://www.gesetze-im-internet.de/">gesetze-im-internet.de</a>, Stand: StGB (28.09.2026), StVG (03.12.2026), BtMG (17.12.2026), KCanG (19.11.2026), PflVG (06.10.2026), AufenthG (27.10.2026), WaffG (25.11.2026), StPO (04.12.2026), BZRG (16.12.2026), FeV (26.10.2026); Regelbedarfsstufen nach der RBSFV 2026 (31.12.2025)</dd>
+  <dt>Rechtsprechung</dt><dd>50 wörtliche Zitate aus amtlichen Volltexten (Bundesgerichtshof, BayObLG, OLG Hamm und Köln) mit Aktenzeichen und, soweit vergeben, Randnummer; Stand 22.12.2026</dd>
+  <dt>Vollstreckung</dt><dd>Strafvollstreckungsordnung (Verwaltungsvorschrift) aus dem Landesportal BAYERN.RECHT, Stand 22.12.2026</dd>
+  <dt>Feiertage</dt><dd>Feiertagsgesetze der Länder</dd>
+  <dt>Aktualisierung</dt><dd>Mit jedem App-Update. Ohne Server, ohne Konto</dd>
+ </dl>
+ <p class="grenze">Strafrecht Cockpit ist ein digitales Praxiswerkzeug. Die Angaben sind nicht amtlich und ersetzen weder die Prüfung im Einzelfall noch eine Rechtsberatung.</p>
+</div>
+
+<h2>Wer dahinter steht</h2>
+<p>Ich bin Richter am Amtsgericht und verhandle Straf- und Bußgeldsachen. Strafrecht Cockpit habe ich privat und unabhängig entwickelt; die App ist kein Angebot einer Behörde oder eines Gerichts. Von mir stammt auch <a href="../owi-cockpit/">OWi Cockpit</a> für Bußgeldsachen.</p>
+<p class="klein2">Thomas Nagel, Leverkusen</p>
+
+<h2>Preis</h2>
+<div class="glas"><p style="margin:0">Während der Testphase kostenlos. Preis und Umfang stehen zum Start im App Store fest.</p></div>
+
+<h2>Datenschutz</h2>
+<p>Kein Konto, kein Tracking, keine Falldaten auf fremden Servern. Eingaben bleiben auf dem iPhone und werden nach 20 Minuten verworfen. <a href="datenschutz/">Datenschutzerklärung</a></p>
+
+<div class="schluss">
+ <p style="font-size:18px">Strafsachen auf einen Blick.</p>
+ <a class="knopf" href="https://testflight.apple.com/join/PLATZHALTER">Im TestFlight testen</a>
+</div>
+</main>
+<footer><a href="presse/">Presse</a><a href="datenschutz/">Datenschutz</a><a href="../impressum/">Impressum</a><a href="mailto:strafrecht-cockpit@thomasnagel.org">Kontakt</a></footer>
+</div>
+</body>
+</html>
