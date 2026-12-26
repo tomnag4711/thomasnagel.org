@@ -87,9 +87,13 @@ dd{margin:4px 0 0}
 .kopf nav .sp a{color:var(--mut);padding:0 8px}
 .kopf nav .sp [aria-current]{color:var(--kiwi-text);font-weight:600;padding:0 8px}
 .kopf nav .sp .punkt{color:var(--mut)}
-.knopf-klein{background:var(--knopf);color:var(--knopf-text)!important;font-weight:600;padding:0 14px!important;margin-left:4px;white-space:nowrap}
-@media (max-width:640px){.kopf nav .weg{display:none}.kopf .innen{gap:8px}.knopf-klein{font-size:14px}}
-@media (max-width:360px){.knopf-klein{padding:0 10px!important;font-size:13px}.wm{font-size:26px}}
+/* Apples App-Store-Badge: unverändert, mindestens 40 px hoch, Freiraum mindestens ein Viertel der Höhe */
+.badge{display:inline-block;line-height:0;border-radius:8px}
+.badge img{display:block;width:162px;height:54px}
+.kopf nav a.badge-klein{padding:0;margin-left:4px;border-radius:8px}
+.badge-klein img{width:120px;height:40px;flex:none}
+@media (max-width:640px){.kopf nav .weg{display:none}.kopf .innen{gap:8px}}
+@media (max-width:360px){.wm{font-size:26px}}
 .fuss{border-top:1px solid var(--lin);padding-block:28px 40px;color:var(--mut);font-size:15px}
 .fuss .innen{display:flex;gap:10px 22px;flex-wrap:wrap;align-items:center}
 .fuss a{color:var(--mut);text-decoration:none;display:inline-flex;align-items:center;min-height:32px}
@@ -99,15 +103,13 @@ dd{margin:4px 0 0}
 .seite main,main.seite{padding-top:32px}
 
 /* ---- Startseite ---- */
-.knopf-gross{display:inline-block;background:var(--knopf);color:var(--knopf-text);font:600 19px/1.2 var(--rund);text-decoration:none;padding:15px 28px;border-radius:999px}
-.knopf-gross:hover{filter:brightness(1.08)}
 main.start{max-width:none;padding:0}
 .start p{max-width:none}
 .held{position:relative;overflow:hidden}
 .held .innen{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center;padding-block:72px 0}
 .held h1{font-size:clamp(40px,5.6vw,68px);line-height:1.06;font-weight:600;letter-spacing:-.5px;margin:0}
 .held .schutz{font:500 clamp(19px,2vw,23px)/1.35 var(--rund);color:var(--kiwi-text);margin:22px 0 0}
-.held .aktion{margin-top:34px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.held .aktion{margin-top:34px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
 .held .klein{font:400 14.5px var(--rund);color:var(--mut)}
 .held .bild{position:relative;align-self:end;display:flex;justify-content:center;min-height:560px}
 .held .scheibe{position:absolute;width:520px;height:520px;right:-140px;bottom:-120px;opacity:.95}
@@ -169,5 +171,5 @@ main.start{max-width:none;padding:0}
 .schluss{text-align:center;padding-block:110px 90px}
 .schluss .wm{justify-content:center;font-size:clamp(64px,10vw,110px)}
 .schluss .claim{font:600 clamp(22px,2.6vw,30px)/1.25 var(--rund);margin:22px 0 0}
-.schluss .knopf-gross{margin-top:30px}
+.schluss .badge{margin-top:30px}
 .schluss .klein{display:block;margin-top:12px;font:400 14.5px var(--rund);color:var(--mut)}

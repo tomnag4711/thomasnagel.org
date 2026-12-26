@@ -5,6 +5,8 @@ from pathlib import Path
 W = Path("/Users/thomas/Developer/thomasnagel.org/noka")
 TF = "https://testflight.apple.com/join/RnpF52G6"
 SITE = "https://thomasnagel.org"
+STORE = "https://apps.apple.com/app/id6832211014"
+BANNER = '<meta name="apple-itunes-app" content="app-id=6832211014">'
 
 SYM = {
  "person": '<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-4 4-6 8-6s7 2 8 6"/>',
@@ -29,12 +31,19 @@ FOTO = {
  "ringbuch": (1500, 1090),
  "halb":   (1500, 1205),
 }
+def badge(L, pre, klein=False):
+    """Apples Original-Badge (schwarz), unverändert aus den Marketing-Ressourcen."""
+    h, w = (40, 120) if klein else (54, 162)
+    k = "badge badge-klein" if klein else "badge"
+    return f'<a class="{k}" href="{STORE}"><img src="{pre}img/app-store-badge-{L}.svg" width="{w}" height="{h}" alt="{T[L]["app_label"]}"></a>'
+
 def pic(sp, name, alt, lazy=True, pre=""):
     b, h = FOTO[name]
     l = ' loading="lazy"' if lazy else ""
     d = f'{pre}img/{name}-{sp}'
-    return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="{d}-dunkel.webp">'
-            f'<img src="{d}-hell.webp" width="{b}" height="{h}"{l} alt="{alt}"></picture>')
+    v = "?v=2" if sp == "de" and name in ("ringbuch", "halb") else ""
+    return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="{d}-dunkel.webp{v}">'
+            f'<img src="{d}-hell.webp{v}" width="{b}" height="{h}"{l} alt="{alt}"></picture>')
 
 T = {
  "de": dict(
@@ -44,8 +53,8 @@ T = {
   og_alt="noka: Wortmarke, Claim und die Ladenliste auf einem iPhone",
   claim="Einmal aufschreiben. In jedem Laden die richtige Liste.",
   schutz='Mit Datenschutz.<br><span>Kein Tracking,</span> <span>keine Werbung,</span> <span>kein Account.</span>',
-  knopf="Jetzt in TestFlight testen", knopf_klein="Testen", unter="Kostenlos · iPhone · iOS 17 oder neuer",
-  app_label="Laden im App Store",
+  unter="Kostenlos · iPhone · iOS 17 oder neuer",
+  app_label="noka im App Store laden",
   hilfe="Hilfe", hilfe_url="hilfe/", andere_url="en/", sprachnav="Sprache / Language",
   startlink="noka – Startseite",
   so="So funktioniert noka",
@@ -57,7 +66,7 @@ T = {
   d_ueber="Datenschutz", d_h="Deine Einkaufsliste geht niemanden etwas an.",
   d_lead="Deine Listen liegen auf deinem iPhone und in deinem iCloud. noka hat keinen eigenen Server. Ich kann deine Daten nicht sehen.",
   d_karten=[("person","Kein Account","Keine Anmeldung, keine E-Mail-Adresse. Einfach loslegen."),("auge","Kein Tracking","Keine Analyse, keine fremden Dienste, nichts wird ausgewertet."),("werbung","Keine Werbung","Nicht jetzt und nicht später. noka lebt von freiwilligen Kaffees.")],
-  d_kachel="Keine Daten erfasst", d_kachel_t="So steht es im Datenschutz-Label von noka.", d_kachel_t_store="So steht es im Datenschutz-Label von noka im App Store.",
+  d_kachel="Keine Daten erfasst", d_kachel_t="So steht es im Datenschutz-Label von noka im App Store.",
   d_link="Datenschutzerklärung lesen", d_url="datenschutz/",
   u_ueber="Gemacht fürs iPhone Duo", u_h="Aufgeklappt wird noka zum Ringbuch.",
   u_lead="Links deine Läden, rechts die Liste. Halb geöffnet hältst du es wie ein Buch: links tippen, rechts abhaken.",
@@ -79,8 +88,8 @@ T = {
   og_alt="noka: wordmark, tagline and the store list on an iPhone",
   claim="Write it down once. The right list in every store.",
   schutz='With privacy.<br><span>No tracking,</span> <span>no ads,</span> <span>no account.</span>',
-  knopf="Try it on TestFlight", knopf_klein="Try it", unter="Free · iPhone · iOS 17 or later",
-  app_label="Download on the App Store",
+  unter="Free · iPhone · iOS 17 or later",
+  app_label="Download noka on the App Store",
   hilfe="Help", hilfe_url="help/", andere_url="../", sprachnav="Sprache / Language",
   startlink="noka – home",
   so="How noka works",
@@ -92,7 +101,7 @@ T = {
   d_ueber="Privacy", d_h="Your shopping list is nobody else's business.",
   d_lead="Your lists live on your iPhone and in your iCloud. noka has no server of its own. I can't see your data.",
   d_karten=[("person","No account","No sign-up, no email address. Just start."),("auge","No tracking","No analytics, no third-party services, nothing is analyzed."),("werbung","No ads","Not now, not later. noka runs on optional coffees.")],
-  d_kachel="Data Not Collected", d_kachel_t="That's what noka's privacy label says.", d_kachel_t_store="That's what noka's privacy label on the App Store says.",
+  d_kachel="Data Not Collected", d_kachel_t="That's what noka's privacy label on the App Store says.",
   d_link="Read the privacy policy", d_url="privacy/",
   u_ueber="Made for iPhone Duo", u_h="Unfolded, noka becomes a ring binder.",
   u_lead="Your stores on the left, the list on the right. Half open, you hold it like a book: tap on the left, check off on the right.",
@@ -118,7 +127,7 @@ def kopf_html(L, pre, de_url, en_url, kn_url):
     return (f'<header class="kopf"><div class="innen">\n'
      f'<a class="wm" href="{kn_url}">n<img src="{pre}kiwi.svg" alt="o">ka</a>\n'
      f'<nav aria-label="{t["sprachnav"]}"><a class="weg" href="{{HILFE}}">{t["hilfe"]}</a><span class="sp">{sp}</span>'
-     f'<a class="knopf-klein" href="{TF}">{t["knopf_klein"]}</a></nav>\n</div></header>')
+     f'{badge(L, pre, klein=True)}</nav>\n</div></header>')
 
 def fuss_html(L, pre, other, hilfe, press, datenschutz, impressum):
     t = T[L]
@@ -166,7 +175,7 @@ def start(L):
 <meta name="twitter:title" content="{t["titel"]}">
 <meta name="twitter:description" content="{t["desc"]}">
 <meta name="twitter:image" content="{t["og_bild"]}">
-<!-- Smart App Banner, erst zum App-Store-Start einschalten: <meta name="apple-itunes-app" content="app-id=[APP-ID]"> -->
+{BANNER}
 <link rel="icon" href="{pre}icon.png">
 <link rel="apple-touch-icon" href="{pre}icon.png">
 <link rel="preload" href="{pre}Fredoka-Variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -181,9 +190,7 @@ def start(L):
 <h1>{t["claim"]}</h1>
 <p class="schutz">{t["schutz"]}</p>
 <div class="aktion">
-<a class="knopf-gross" href="{TF}">{t["knopf"]}</a>
-<!-- Zum App-Store-Start statt des Knopfs oben: das offizielle Badge von Apple, URL ergänzen
-<a href="[APP-STORE-URL]"><img src="{bild}img/app-store-badge-{L}.svg" height="54" alt="{t["app_label"]}"></a> -->
+{badge(L, bild)}
 <span class="klein">{t["unter"]}</span>
 </div>
 </div>
@@ -221,7 +228,6 @@ def start(L):
 <div class="drei">
 {karten}</div>
 <div class="label">{sym("schild")}<div><b>{t["d_kachel"]}</b><span>{t["d_kachel_t"]}</span>
-<!-- Zum App-Store-Start: <span>{t["d_kachel_t_store"]}</span> statt der Zeile oben -->
 </div></div>
 <p style="margin:18px 0 0"><a href="{t["d_url"]}">{t["d_link"]}</a></p>
 </div></section>
@@ -259,7 +265,7 @@ def start(L):
 <div class="schluss"><div class="innen">
 <div class="wm" aria-hidden="true">n<img src="{pre}kiwi.svg" alt="">ka</div>
 <p class="claim">{t["claim"].replace(". ", ".<br>", 1)}</p>
-<a class="knopf-gross" href="{TF}">{t["knopf"]}</a>
+{badge(L, bild)}
 </div></div>
 </main>
 
