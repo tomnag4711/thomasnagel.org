@@ -99,6 +99,7 @@ dd{margin:4px 0 0}
 .fuss a{color:var(--mut);text-decoration:none;display:inline-flex;align-items:center;min-height:32px}
 .fuss a:hover{text-decoration:underline}
 .fuss .rechts{margin-left:auto}
+.fuss .marken{flex-basis:100%;max-width:none;margin:6px 0 0;font-size:13px;line-height:1.45}
 @media (max-width:480px){.fuss .rechts{margin-left:0;flex-basis:100%}}
 .seite main,main.seite{padding-top:32px}
 

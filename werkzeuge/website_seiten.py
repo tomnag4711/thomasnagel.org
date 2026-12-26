@@ -75,6 +75,7 @@ T = {
   p_ueber="Preis", p_h="Kostenlos. Ohne Abo, ohne Werbung.",
   p_lead="Wenn dir noka hilft, kannst du mir in der App einen Kaffee ausgeben. Das schaltet nichts frei. Es hilft nur, noka weiterzumachen.",
   fuss=[("Hilfe","hilfe/"),("Presse","press/"),("Datenschutz","datenschutz/"),("Impressum","/impressum/")], fuss_andere="English", fuss_von="Gemacht von Thomas Nagel",
+  marken="Apple, das Apple-Logo, iPhone und App Store sind Marken der Apple Inc., eingetragen in den USA und weiteren Ländern.",
   alt=dict(
    liste="noka auf dem iPhone: die Liste „Supermarkt“ nach Kategorien sortiert, zwei Einträge liegen im Korb, oben steht „live · Maria kauft hier ein“.",
    haus="noka auf dem iPhone, Haus-Seite: im Suchfeld steht „Milch“, darunter ein Vorschlag.",
@@ -110,6 +111,7 @@ T = {
   p_ueber="Price", p_h="Free. No subscription, no ads.",
   p_lead="If noka helps you, you can buy me a coffee in the app. It doesn't unlock anything. It just helps keep noka going.",
   fuss=[("Help","help/"),("Press","../press/"),("Privacy","privacy/"),("Imprint","/impressum/")], fuss_andere="Deutsch", fuss_von="Made by Thomas Nagel",
+  marken="Apple, the Apple logo, iPhone, and App Store are trademarks of Apple Inc., registered in the U.S. and other countries.",
   alt=dict(
    liste="noka on an iPhone: the “Grocery Store” list sorted by category, two items in the cart, and “live · Maria is shopping here” at the top.",
    haus="noka on an iPhone, home page: “Milk” typed into the search field, with a suggestion below.",
@@ -118,7 +120,7 @@ T = {
    halb="noka on a half-open iPhone Duo, held like a book: stores and search on the left, the list on the right.")),
 }
 
-def kopf_html(L, pre, de_url, en_url, kn_url):
+def kopf_html(L, pre, de_url, en_url, kn_url, mit_badge=True):
     t = T[L]
     if L == "de":
         sp = f'<span aria-current="page" lang="de">DE</span><span class="punkt" aria-hidden="true">·</span><a href="{en_url}" hreflang="en" lang="en">EN</a>'
@@ -127,7 +129,7 @@ def kopf_html(L, pre, de_url, en_url, kn_url):
     return (f'<header class="kopf"><div class="innen">\n'
      f'<a class="wm" href="{kn_url}">n<img src="{pre}kiwi.svg" alt="o">ka</a>\n'
      f'<nav aria-label="{t["sprachnav"]}"><a class="weg" href="{{HILFE}}">{t["hilfe"]}</a><span class="sp">{sp}</span>'
-     f'{badge(L, pre, klein=True)}</nav>\n</div></header>')
+     f'{badge(L, pre, klein=True) if mit_badge else ""}</nav>\n</div></header>')
 
 def fuss_html(L, pre, other, hilfe, press, datenschutz, impressum):
     t = T[L]
@@ -135,7 +137,7 @@ def fuss_html(L, pre, other, hilfe, press, datenschutz, impressum):
     a = "".join(f'<a href="{u}">{n}</a>' for n, u in links)
     other_l = "en" if L == "de" else "de"
     return (f'<footer class="fuss"><div class="innen">\n{a}<a href="{other}" hreflang="{other_l}" lang="{other_l}">{t["fuss_andere"]}</a>'
-            f'<span class="rechts">{t["fuss_von"]}</span>\n</div></footer>')
+            f'<span class="rechts">{t["fuss_von"]}</span>\n<p class="marken">{t["marken"]}</p>\n</div></footer>')
 
 def start(L):
     t = T[L]; de = L == "de"
@@ -144,7 +146,7 @@ def start(L):
     h_url = t["hilfe_url"]
     sp = L
     def P(n, lazy=True): return pic(sp, n, t["alt"][n], lazy, bild)
-    kopf = kopf_html(L, pre, "../" if not de else "./", "en/", "./" if de else "./").replace("{HILFE}", h_url)
+    kopf = kopf_html(L, pre, "../" if not de else "./", "en/", "./" if de else "./", mit_badge=False).replace("{HILFE}", h_url)
     fuss = fuss_html(L, pre, t["andere_url"], h_url, "press/" if de else "../press/", t["d_url"], "/impressum/")
     hreflang = (f'<link rel="alternate" hreflang="de" href="{SITE}/noka/">\n<link rel="alternate" hreflang="en" href="{SITE}/noka/en/">')
     fremd = ('''<p class="fremd" id="fremd" lang="en" hidden><a href="en/" hreflang="en">This page is also available in English ›</a></p>
